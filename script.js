@@ -93,12 +93,11 @@ function mount(vNode, container) {
     }
   }
 
-  if (vNode.props.children && Array.isArray(vNode.props.children)) {
-    vNode.props.children.forEach((child) => {
-      if (child === null || child == undefined) return;
-      mount(child, dom);
-    });
-  }
+  vNode.props.children.forEach((child) => {
+    if (child === null || child == undefined) return;
+    mount(child, dom);
+  });
+
   return container.appendChild(dom);
 }
 
