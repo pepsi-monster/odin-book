@@ -1,0 +1,390 @@
+@layer reset, base, components, utilities;
+
+@layer reset {
+  /* 1. Use a more-intuitive box-sizing model */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* 2. Remove default margin */
+  *:not(dialog) {
+    margin: 0;
+  }
+
+  /* 3. Enable keyword animations */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      interpolate-size: allow-keywords;
+    }
+  }
+
+  body {
+    /* 4. Add accessible line-height */
+    line-height: 1.5;
+    /* 5. Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 6. Improve media defaults */
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* 7. Inherit fonts for form controls */
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  /* 8. Avoid text overflows */
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    overflow-wrap: break-word;
+  }
+
+  /* 9. Improve line wrapping */
+  p {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  /*
+  10. Create a root stacking context
+*/
+  #root,
+  #__next {
+    isolation: isolate;
+  }
+}
+
+@layer base {
+  :root {
+    /* =========================
+     NEUTRALS (foundation)
+     ========================= */
+    --clr-neutral-0: 1 0 0;
+    --clr-neutral-50: 0.97 0.003 250;
+    --clr-neutral-100: 0.93 0.004 250;
+    --clr-neutral-200: 0.88 0.004 250;
+    --clr-neutral-400: 0.6 0.006 250;
+    --clr-neutral-700: 0.22 0.004 250;
+    --clr-neutral-900: 0.1 0.002 250;
+
+    /* =========================
+     PRIMARY (calm green)
+     ========================= */
+    --clr-primary-100: 0.93 0.03 150;
+    --clr-primary-400: 0.68 0.09 150;
+    --clr-primary-500: 0.6 0.11 150;
+    --clr-primary-600: 0.52 0.12 150;
+    --clr-primary-700: 0.44 0.11 150;
+
+    /* =========================
+     DANGER (delete)
+     ========================= */
+    --clr-danger-100: 0.93 0.05 25;
+    --clr-danger-500: 0.58 0.16 25;
+
+    /* =========================
+     ROLE TOKENS (v0 app)
+     ========================= */
+    --clr-bg: var(--clr-neutral-50);
+    --clr-surface: var(--clr-neutral-0);
+
+    --clr-text: var(--clr-neutral-900);
+    --clr-text-muted: var(--clr-neutral-400);
+    --clr-border: var(--clr-neutral-200);
+
+    --clr-primary: var(--clr-primary-600);
+    --clr-primary-hover: var(--clr-primary-400);
+    --clr-primary-active: var(--clr-primary-500);
+    --clr-primary-soft: var(--clr-primary-100);
+    --clr-on-primary: var(--clr-neutral-0);
+
+    --clr-danger: var(--clr-danger-500);
+    --clr-danger-soft: var(--clr-danger-100);
+    --clr-on-danger: var(--clr-neutral-0);
+
+    /* =========================
+     SPACING SCALE (4px base)
+     ========================= */
+
+    --space-1: 0.25rem; /* 4px  */
+    --space-2: 0.5rem; /* 8px  */
+    --space-3: 0.75rem; /* 12px */
+    --space-4: 1rem; /* 16px */
+    --space-5: 1.5rem; /* 24px */
+    --space-6: 2rem; /* 32px */
+    --space-7: 3rem; /* 48px */
+    --space-8: 4rem; /* 64px */
+  }
+
+  body {
+    background-color: oklch(var(--clr-bg));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-block: 3rem;
+    font-family: "IBM Plex Sans KR", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: var(--space-4);
+    color: oklch(var(--clr-text));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "IBM Plex Sans KR", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .ibm-plex-sans-kr-regular {
+    font-family: "IBM Plex Sans KR", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .ibm-plex-sans-kr-semibold {
+    font-family: "IBM Plex Sans KR", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+  }
+
+  .ms {
+    font-family: "Material Symbols Outlined";
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    cursor: default;
+    user-select: none; /* no text selection */
+    pointer-events: none; /* clicks go to parent */
+
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+
+  .ms-filled-bold-m {
+    font-size: 20px;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+
+  .ms-filled-bold-l {
+    font-size: 24px;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+
+  .ms-filled-bold-xl {
+    font-size: 40px;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 40;
+  }
+
+  .ms-filled-regular-m {
+    font-size: 20px;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+
+  .ms-filled-regular-l {
+    font-size: 24px;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+
+  .ms-filled-regular-xl {
+    font-size: 40px;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 40;
+  }
+
+  .ms-lined-bold-m {
+    font-size: 20px;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+
+  .ms-lined-bold-l {
+    font-size: 24px;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+
+  .ms-lined-bold-xl {
+    font-size: 40px;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 40;
+  }
+
+  .ms-lined-regular-m {
+    font-size: 20px;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 20;
+  }
+
+  .ms-lined-regular-l {
+    font-size: 24px;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 24;
+  }
+
+  .ms-lined-regular-xl {
+    font-size: 40px;
+    font-variation-settings:
+      "FILL" 0,
+      "wght" 400,
+      "GRAD" 0,
+      "opsz" 40;
+  }
+}
+
+@layer components {
+  header {
+    margin-bottom: var(--space-8);
+  }
+
+  .header-title-area {
+    width: 36rem;
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 36rem;
+  }
+
+  .btn {
+    background-color: none;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    border: none;
+    gap: var(--space-3);
+  }
+
+  .btn-l {
+    padding-block: var(--space-1);
+    padding-inline-start: var(--space-3);
+    padding-inline-end: var(--space-4);
+    font-size: var(--space-4);
+    border-radius: var(--space-4);
+  }
+
+  .btn-primary {
+    background-color: oklch(var(--clr-primary-soft));
+  }
+
+  .btn-primary:hover {
+    background-color: oklch(var(--clr-primary-hover));
+  }
+}
+
+@layer utilities {
+  .fw-400 {
+    font-weight: 400;
+  }
+
+  .fw-600 {
+    font-weight: 600;
+  }
+
+  .fs-xs {
+    font-size: var(--space-2);
+  }
+
+  .fs-s {
+    font-size: var(--space-3);
+  }
+  .fs-m {
+    font-size: var(--space-4);
+  }
+
+  .fs-l {
+    font-size: var(--space-5);
+  }
+
+  .fs-xl {
+    font-size: var(--space-6);
+  }
+
+  .fs-xxl {
+    font-size: var(--space-7);
+  }
+
+  .clr-text {
+    color: oklch(var(--clr-text));
+  }
+
+  .clr-text-muted {
+    color: oklch(var(--clr-text-muted));
+  }
+
+  .clr-border {
+    color: oklch(var(--clr-border));
+  }
+}
